@@ -4,6 +4,8 @@ Campus Placement Tracker is a full-stack placement workflow system for students 
 
 Repository: [SM-Abdulllah/placement-tracker](https://github.com/SM-Abdulllah/placement-tracker)
 
+Live app: [Campus Placement Tracker](https://campus-placement-tracker-jade.vercel.app)
+
 ## Features and Workflows
 
 - Student and recruiter registration, login, logout, JWT authentication, and role-protected routes.
