@@ -107,6 +107,22 @@ npm run dev
 
 Frontend URL: `http://localhost:5173`
 
+## Deploy to Vercel
+
+Import this repository into two Vercel projects, using `main` as the production branch:
+
+| Project | Root Directory | Framework | Production environment variables |
+| --- | --- | --- | --- |
+| API | `campus-placement-tracker-backend` | Express | `DATABASE_URL`, `JWT_SECRET` |
+| Web | `campus-placement-tracker-frontend` | Vite | `VITE_API_BASE_URL` |
+
+1. Create a hosted PostgreSQL database, such as Neon through the [Vercel Marketplace](https://vercel.com/docs/postgres). Set the backend project's `DATABASE_URL` to the provider's pooled PostgreSQL connection URL. Set `JWT_SECRET` to a fresh random secret in the same project.
+2. From the backend directory with dependencies installed, set `DATABASE_URL` in your terminal to the hosted database's direct PostgreSQL URL and run `npm run prisma:deploy`. Repeat when shipping new migrations. The demo seed deletes existing data and should only be used with a disposable local database.
+3. Deploy the API and check `https://<api-project>.vercel.app/api/health`. Set `VITE_API_BASE_URL` to `https://<api-project>.vercel.app/api` on the frontend project, then deploy the frontend. Vite reads that variable at build time, so redeploy after changing it.
+4. Open the frontend's production URL. Register an account, sign in, and refresh a dashboard route to verify the database, API, and React Router are working together.
+
+The backend's Vercel build regenerates Prisma Client. The frontend's Vercel configuration sends deep links to React Router.
+
 ## Prisma Commands
 
 ```bash
